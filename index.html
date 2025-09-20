@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flor Amarilla para Ti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f8ca55;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* -------- PANTALLA DE LOGIN -------- */
+    .container {
+      width: 300px;
+      text-align: center;
+      padding: 20px;
+      background-color: #fff581;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+      border-radius: 10px;
+    }
+
+    .container h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .input-display {
+      text-align: center;
+      font-size: 30px;
+      margin: 15px 0;
+      letter-spacing: 5px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .keypad button {
+      padding: 15px;
+      font-size: 20px;
+      background-color: #f1a33c;
+      border: 1px solid black;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .keypad button:hover {
+      background-color: #f0e549;
+    }
+
+    /* -------- REGALO (FLOR + FOTOS) -------- */
+    .gift {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(to top, #00d4ff, #000);
+      overflow: hidden;
+      padding-top: 40px;
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: 24px;
+      margin: 20px;
+    }
+
+    .flower_wrapper {
+      position: relative;
+      margin-top: 80px;
+    }
+
+    .flower_stem {
+      width: 20px;
+      height: 300px;
+      background: linear-gradient(to top, #144425, #82ff86);
+      border-radius: 20px;
+      margin: 0 auto;
+    }
+
+    .flower_center {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #000, #ff5e00);
+      opacity: 0;
+      animation: open-center 1s ease forwards 1s;
+    }
+
+    .flower_petal {
+      position: absolute;
+      width: 60px;
+      height: 120px;
+      background: radial-gradient(circle, #ff5e00, #ffbb00);
+      clip-path: ellipse(35% 50% at 50% 50%);
+      top: -40%;
+      left: 50%;
+      transform-origin: center bottom;
+      opacity: 0;
+      animation: open-petal 1s ease forwards;
+    }
+
+    /* 12 pétalos con delay */
+    .flower_petal-1 { --deg: 0deg;  animation-delay: 1.2s;}
+    .flower_petal-2 { --deg: 30deg; animation-delay: 1.25s;}
+    .flower_petal-3 { --deg: 60deg; animation-delay: 1.3s;}
+    .flower_petal-4 { --deg: 90deg; animation-delay: 1.35s;}
+    .flower_petal-5 { --deg: 120deg; animation-delay: 1.4s;}
+    .flower_petal-6 { --deg: 150deg; animation-delay: 1.45s;}
+    .flower_petal-7 { --deg: 180deg; animation-delay: 1.5s;}
+    .flower_petal-8 { --deg: 210deg; animation-delay: 1.55s;}
+    .flower_petal-9 { --deg: 240deg; animation-delay: 1.6s;}
+    .flower_petal-10 {--deg: 270deg; animation-delay: 1.65s;}
+    .flower_petal-11 {--deg: 300deg; animation-delay: 1.7s;}
+    .flower_petal-12 {--deg: 330deg; animation-delay: 1.75s;}
+
+    @keyframes open-petal {
+      from { transform: translateX(-50%) translateY(50px) rotate(0deg); opacity: 0; }
+      to   { transform: translateX(-50%) translateY(0) rotate(var(--deg)); opacity: 1; }
+    }
+
+    @keyframes open-center {
+      from { transform: translateX(-50%) scale(0); opacity: 0; }
+      to   { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+
+    .flower-btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(45deg, #ffbb00, #ff5e00);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+
+    .flower-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Fotos sorpresa */
+    .hidden-photos {
+      display: none;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .hidden-photos img {
+      width: 150px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease forwards;
+    }
+.hidden-photos img {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: fadeIn 1s forwards;
+}
+.hidden-photos img:nth-child(1) { animation-delay: 0.2s; }
+.hidden-photos img:nth-child(2) { animation-delay: 0.4s; }
+.hidden-photos img:nth-child(3) { animation-delay: 0.6s; }
+.hidden-photos img:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla con contraseña -->
+  <div class="container" id="loginScreen">
+    <h2>🔒<br>Ponga la contraseña P</h2>
+    <div class="input-display" id="inputDisplay">••••••</div>
+    <div class="keypad">
+      <button onclick="enterDigit('1')">1</button>
+      <button onclick="enterDigit('2')">2</button>
+      <button onclick="enterDigit('3')">3</button>
+      <button onclick="enterDigit('4')">4</button>
+      <button onclick="enterDigit('5')">5</button>
+      <button onclick="enterDigit('6')">6</button>
+      <button onclick="enterDigit('7')">7</button>
+      <button onclick="enterDigit('8')">8</button>
+      <button onclick="enterDigit('9')">9</button>
+      <button onclick="enterDigit('0')">0</button>
+    </div>
+  </div>
+
+  <!-- Pantalla del regalo -->
+  <div class="gift" id="giftScreen">
+    <audio id="id_audio" src="ssvid.net--Floricienta-Flores-Amarillas-Letra_128kbps.m4a.mp3"></audio>
+    <h1>🌻 Este regalo de flor amarilla es para ti porque te quiero mucho, por favor escribeme y arreglemos las cosas, no quiero perderte, hablemos y lleguemos a algo, aveces puede que haga tonterias pero siempre te quedre mucho señorita💛</h1>
+    <div class="flower_wrapper">
+      <div class="flower_stem"></div>
+      <div class="flower_center"></div>
+      <div class="flower_petal flower_petal-1"></div>
+      <div class="flower_petal flower_petal-2"></div>
+      <div class="flower_petal flower_petal-3"></div>
+      <div class="flower_petal flower_petal-4"></div>
+      <div class="flower_petal flower_petal-5"></div>
+      <div class="flower_petal flower_petal-6"></div>
+      <div class="flower_petal flower_petal-7"></div>
+      <div class="flower_petal flower_petal-8"></div>
+      <div class="flower_petal flower_petal-9"></div>
+      <div class="flower_petal flower_petal-10"></div>
+      <div class="flower_petal flower_petal-11"></div>
+      <div class="flower_petal flower_petal-12"></div>
+    </div>
+    <button class="flower-btn" id="showPhotosBtn">CLICK AQUÍ</button>
+
+    <!-- Fotos sorpresa -->
+    <div class="hidden-photos" id="photos">
+      <img src="shantal2.jfif" alt="foto1">
+      <img src="shantal5.jfif" alt="foto2">
+      <img src="shantal6.jfif" alt="foto3">
+      <img src="shantal4.jfif" alt="foto4">
+    </div>
+  </div>
+
+  <script>
+    const correctPassword = "090907";
+    const display = document.getElementById("inputDisplay");
+    let input = "";
+
+    function enterDigit(digit) {
+      if (input.length < 6) {
+        input += digit;
+      }
+      display.textContent = input.padEnd(6, "•");
+      if (input.length === 6) {
+        if (input === correctPassword) {
+          document.getElementById("loginScreen").style.display = "none";
+          document.getElementById("giftScreen").style.display = "flex";
+        } else {
+          alert("Contraseña incorrecta, inténtalo otra vez");
+          input = "";
+          display.textContent = "••••••";
+        }
+      }
+    }
+
+    // Música + fotos
+    const audio = document.getElementById("id_audio");
+    const photos = document.getElementById("photos");
+    const btn = document.getElementById("showPhotosBtn");
+
+    btn.onclick = () => {
+      audio.play();
+      audio.volume = 0.5;
+      photos.style.display = "flex";
+    };
+  </script>
+</body>
+</html>
